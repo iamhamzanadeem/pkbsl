@@ -25,69 +25,106 @@ import {
   LogOut,
   Crown,
   Flag,
-  DollarSign
+  DollarSign,
+  TrendingUp,
+  GraduationCap
 } from 'lucide-react';
 
 export function AdminSidebar() {
   const { logout, user } = useAuth();
   const location = useLocation();
 
-  const menuItems = [
+  const menuGroups = [
     {
-      title: 'Dashboard',
-      url: '/admin/dashboard',
-      icon: LayoutDashboard,
+      label: 'Business Intelligence',
+      items: [
+        {
+          title: 'Dashboard',
+          url: '/admin/dashboard',
+          icon: LayoutDashboard,
+        },
+        {
+          title: 'Analytics',
+          url: '/admin/analytics',
+          icon: TrendingUp,
+        },
+      ]
     },
     {
-      title: 'Licensing Portal',
-      url: '/admin/licensing',
-      icon: Crown,
+      label: 'Customer Lifecycle',
+      items: [
+        {
+          title: 'Prospects',
+          url: '/admin/prospects',
+          icon: Users,
+        },
+        {
+          title: 'Companies',
+          url: '/admin/companies',
+          icon: Building2,
+        },
+        {
+          title: 'Licenses',
+          url: '/admin/licenses',
+          icon: Crown,
+        },
+        {
+          title: 'Billing',
+          url: '/admin/billing',
+          icon: DollarSign,
+        },
+        {
+          title: 'Onboarding',
+          url: '/admin/onboarding',
+          icon: GraduationCap,
+        },
+      ]
     },
     {
-      title: 'Feature Management',
-      url: '/admin/features',
-      icon: Flag,
+      label: 'Platform Management',
+      items: [
+        {
+          title: 'Features',
+          url: '/admin/features',
+          icon: Flag,
+        },
+        {
+          title: 'Pricing Plans',
+          url: '/admin/pricing',
+          icon: DollarSign,
+        },
+        {
+          title: 'System Settings',
+          url: '/admin/settings',
+          icon: Settings,
+        },
+      ]
     },
     {
-      title: 'Pricing Plans',
-      url: '/admin/pricing',
-      icon: DollarSign,
-    },
-    {
-      title: 'HSE Monitoring',
-      url: '/admin/hse',
-      icon: Shield,
-    },
-    {
-      title: 'All Shipments',
-      url: '/admin/shipments',
-      icon: Truck,
-    },
-    {
-      title: 'Invoices',
-      url: '/admin/invoices',
-      icon: FileText,
-    },
-    {
-      title: 'Customers',
-      url: '/admin/customers',
-      icon: Building2,
-    },
-    {
-      title: 'Data Management',
-      url: '/admin/data',
-      icon: Database,
-    },
-    {
-      title: 'Users',
-      url: '/admin/users',
-      icon: Users,
-    },
-    {
-      title: 'System Settings',
-      url: '/admin/settings',
-      icon: Settings,
-    },
+      label: 'Operations',
+      items: [
+        {
+          title: 'Shipments',
+          url: '/admin/shipments',
+          icon: Truck,
+        },
+        {
+          title: 'HSE Monitoring',
+          url: '/admin/hse',
+          icon: Shield,
+        },
+        {
+          title: 'Invoices',
+          url: '/admin/invoices',
+          icon: FileText,
+        },
+        {
+          title: 'Data Management',
+          url: '/admin/data',
+          icon: Database,
+        },
+      ]
+    }
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -116,26 +153,28 @@ export function AdminSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Administration</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {menuItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <NavLink 
-                      to={item.url} 
-                      className={({ isActive }) => getNavCls({ isActive })}
-                    >
-                      <item.icon className="h-4 w-4" />
-                      <span>{item.title}</span>
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {menuGroups.map((group) => (
+          <SidebarGroup key={group.label}>
+            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild>
+                      <NavLink 
+                        to={item.url} 
+                        className={({ isActive }) => getNavCls({ isActive })}
+                      >
+                        <item.icon className="h-4 w-4" />
+                        <span>{item.title}</span>
+                      </NavLink>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
 
       <SidebarFooter className="border-t border-sidebar-border">
