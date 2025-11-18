@@ -14,9 +14,11 @@ export function PortalSelectionPage() {
   }
 
   const handlePortalSelect = (portalType: string) => {
-    if (portalType === 'admin' && user.role === 'admin') {
+    if (portalType === 'super-admin' && user.role === 'super_admin') {
+      navigate('/super-admin/dashboard');
+    } else if (portalType === 'admin' && (user.role === 'platform_admin' || user.role === 'platform_user')) {
       navigate('/admin/dashboard');
-    } else if (portalType === 'customer' && (user.role === 'customer_admin' || user.role === 'viewer')) {
+    } else if (portalType === 'customer' && (user.role === 'customer_admin' || user.role === 'customer_user' || user.role === 'viewer')) {
       navigate('/customer-portal/dashboard');
     }
   };
@@ -33,7 +35,25 @@ export function PortalSelectionPage() {
 
         <CardContent>
           <div className="grid gap-4 md:grid-cols-2">
-            {user.role === 'admin' && (
+            {user.role === 'super_admin' && (
+              <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+                <CardContent className="p-6 text-center">
+                  <Shield className="h-16 w-16 text-primary mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold mb-2">Super Admin Portal</h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Manage all platform companies and system configuration
+                  </p>
+                  <Button 
+                    onClick={() => handlePortalSelect('super-admin')}
+                    className="w-full"
+                  >
+                    Access Super Admin Portal
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
+          
+            {(user.role === 'platform_admin' || user.role === 'platform_user') && (
               <Card className="cursor-pointer hover:shadow-lg transition-shadow">
                 <CardContent className="p-6 text-center">
                   <Shield className="h-16 w-16 text-primary mx-auto mb-4" />
@@ -51,7 +71,7 @@ export function PortalSelectionPage() {
               </Card>
             )}
 
-            {(user.role === 'customer_admin' || user.role === 'viewer') && (
+            {(user.role === 'customer_admin' || user.role === 'customer_user' || user.role === 'viewer') && (
               <Card className="cursor-pointer hover:shadow-lg transition-shadow">
                 <CardContent className="p-6 text-center">
                   <Building2 className="h-16 w-16 text-primary mx-auto mb-4" />

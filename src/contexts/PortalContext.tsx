@@ -8,6 +8,7 @@ interface PortalContextType {
   portalName: string | null;
   isAdminPortal: boolean;
   isCustomerPortal: boolean;
+  isSuperAdminPortal: boolean;
 }
 
 const PortalContext = createContext<PortalContextType | undefined>(undefined);
@@ -20,13 +21,16 @@ export function PortalProvider({ children }: { children: ReactNode }) {
   const portalName = pathSegments[0] || null;
   
   // Handle portal routing with fallbacks
-  const isAdminPortal = portalName === 'admin';
+  const isSuperAdminPortal = portalName === 'super-admin';
+  const isAdminPortal = portalName === 'admin' || portalName === 'platform';
   const isCustomerPortal = portalName === 'customer-portal';
   
   // Improved portal config with fallbacks
   let currentPortal = null;
   try {
-    if (isAdminPortal) {
+    if (isSuperAdminPortal) {
+      currentPortal = getPortalConfig('super-admin');
+    } else if (isAdminPortal) {
       currentPortal = getPortalConfig('admin');
     } else if (isCustomerPortal) {
       currentPortal = getPortalConfig('shell'); // Default customer portal config
@@ -46,6 +50,7 @@ export function PortalProvider({ children }: { children: ReactNode }) {
         portalName,
         isAdminPortal,
         isCustomerPortal,
+        isSuperAdminPortal,
       }}
     >
       {children}

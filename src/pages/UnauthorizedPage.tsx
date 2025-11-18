@@ -15,9 +15,11 @@ export function UnauthorizedPage() {
     }
     
     // Navigate to appropriate dashboard based on user role
-    if (user.role === 'admin') {
+    if (user.role === 'super_admin') {
+      navigate('/super-admin/dashboard');
+    } else if (user.role === 'platform_admin' || user.role === 'platform_user') {
       navigate('/admin/dashboard');
-    } else if (user.role === 'customer_admin' || user.role === 'viewer') {
+    } else if (user.role === 'customer_admin' || user.role === 'customer_user' || user.role === 'viewer') {
       navigate('/customer-portal/dashboard');
     } else {
       // Fallback to login if role is unclear
