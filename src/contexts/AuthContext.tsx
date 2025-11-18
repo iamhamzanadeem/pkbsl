@@ -44,11 +44,19 @@ const initialState: AuthState = {
 
 // Mock authentication for demo
 const mockUsers: { [email: string]: User } = {
+  'superadmin@platform.com': {
+    id: '0',
+    email: 'superadmin@platform.com',
+    name: 'Super Admin',
+    role: 'super_admin',
+    portalAccess: ['super-admin'],
+  },
   'admin@pkbsl.com': {
     id: '1',
     email: 'admin@pkbsl.com',
     name: 'PKBSL Admin',
-    role: 'admin',
+    role: 'platform_admin',
+    platformCompanyId: 'pc-1',
     portalAccess: ['admin'],
   },
   'shell@admin.com': {
@@ -57,6 +65,7 @@ const mockUsers: { [email: string]: User } = {
     name: 'Shell Pakistan Admin',
     role: 'customer_admin',
     customerId: 'shell',
+    platformCompanyId: 'pc-1',
     portalAccess: ['customer-portal'],
   },
   'siemens@admin.com': {

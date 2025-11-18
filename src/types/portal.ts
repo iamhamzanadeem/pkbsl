@@ -17,7 +17,7 @@ export interface PortalConfig {
   };
 }
 
-export type PortalType = 'admin' | 'customer';
+export type PortalType = 'super-admin' | 'platform' | 'customer';
 
 export interface Portal {
   type: PortalType;

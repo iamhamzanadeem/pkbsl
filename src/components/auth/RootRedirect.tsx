@@ -19,7 +19,9 @@ export function RootRedirect() {
   }
 
   // Redirect authenticated users to their appropriate dashboard
-  if (user.role === 'admin') {
+  if (user.role === 'super_admin') {
+    return <Navigate to="/super-admin/dashboard" replace />;
+  } else if (user.role === 'platform_admin' || user.role === 'platform_user') {
     return <Navigate to="/admin/dashboard" replace />;
   } else {
     return <Navigate to="/customer-portal/dashboard" replace />;

@@ -28,6 +28,11 @@ import { AdminHSEPage } from "@/pages/admin/AdminHSEPage";
 import { AdminInvoicesPage } from "@/pages/admin/AdminInvoicesPage";
 import { DataManagementPage } from "@/pages/admin/DataManagementPage";
 import { SystemSettingsPage } from "@/pages/admin/SystemSettingsPage";
+import { SuperAdminDashboard } from "@/pages/superAdmin/SuperAdminDashboard";
+import { PlatformCompaniesPage } from "@/pages/superAdmin/PlatformCompaniesPage";
+import { CreatePlatformCompanyPage } from "@/pages/superAdmin/CreatePlatformCompanyPage";
+import { PlatformSubscriptionsPage } from "@/pages/superAdmin/PlatformSubscriptionsPage";
+import { PlatformAnalyticsPage } from "@/pages/superAdmin/PlatformAnalyticsPage";
 import { UnauthorizedPage } from "@/pages/UnauthorizedPage";
 import { RootRedirect } from "@/components/auth/RootRedirect";
 import NotFound from "./pages/NotFound";
@@ -48,9 +53,25 @@ const App = () => (
               <Route path="/login/:portal" element={<LoginPage />} />
               <Route path="/unauthorized" element={<UnauthorizedPage />} />
               
+              {/* Super Admin Portal Routes */}
+              <Route path="/super-admin/*" element={
+                <ProtectedRoute requiredRole="super_admin">
+                  <PortalLayout>
+                    <Routes>
+                      <Route path="dashboard" element={<SuperAdminDashboard />} />
+                      <Route path="companies" element={<PlatformCompaniesPage />} />
+                      <Route path="companies/new" element={<CreatePlatformCompanyPage />} />
+                      <Route path="subscriptions" element={<PlatformSubscriptionsPage />} />
+                      <Route path="analytics" element={<PlatformAnalyticsPage />} />
+                      <Route path="*" element={<Navigate to="/super-admin/dashboard" replace />} />
+                    </Routes>
+                  </PortalLayout>
+                </ProtectedRoute>
+              } />
+              
               {/* Admin Portal Routes */}
               <Route path="/admin/*" element={
-                <ProtectedRoute requiredRole="admin">
+                <ProtectedRoute requiredRole="platform_admin">
                   <PortalLayout>
                     <Routes>
                       <Route path="dashboard" element={<AdminDashboard />} />

@@ -1,6 +1,23 @@
 import { PortalConfig } from '@/types/portal';
 
 export const portalConfigs: { [key: string]: PortalConfig } = {
+  'super-admin': {
+    id: 'super-admin',
+    name: 'super-admin',
+    displayName: 'Super Admin Portal',
+    primaryColor: '280 100% 50%',
+    theme: 'dark',
+    features: {
+      dashboard: true,
+      hse: true,
+      shipments: true,
+      invoices: true,
+    },
+    defaultFilters: {
+      clients: ['all'],
+      dateRange: '30days',
+    },
+  },
   admin: {
     id: 'admin',
     name: 'admin',

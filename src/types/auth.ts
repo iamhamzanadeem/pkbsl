@@ -2,8 +2,9 @@ export interface User {
   id: string;
   email: string;
   name: string;
-  role: 'super_admin' | 'admin' | 'customer_admin' | 'viewer';
+  role: 'super_admin' | 'platform_admin' | 'platform_user' | 'customer_admin' | 'customer_user' | 'viewer';
   customerId?: string;
+  platformCompanyId?: string;
   portalAccess: string[];
 }
 

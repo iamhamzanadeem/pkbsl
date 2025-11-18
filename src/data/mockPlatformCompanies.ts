@@ -1,0 +1,125 @@
+import { PlatformCompany } from '@/types/platformCompany';
+
+export const mockPlatformCompanies: PlatformCompany[] = [
+  {
+    id: 'pc-1',
+    name: 'PKBSL',
+    subdomain: 'pkbsl',
+    branding: {
+      logo: '/lovable-uploads/7ff0d3db-95ae-48b1-b82a-386e924c14c9.png',
+      primaryColor: '221 83% 53%',
+      secondaryColor: '45 93% 47%',
+    },
+    subscription: {
+      planId: 'enterprise',
+      status: 'active',
+    },
+    features: [
+      { id: 'dashboard', name: 'Dashboard', category: 'core', enabledForCompany: true, canCompanyToggle: false },
+      { id: 'shipments', name: 'Shipment Tracking', category: 'core', enabledForCompany: true, canCompanyToggle: false },
+      { id: 'hse', name: 'HSE Management', category: 'premium', enabledForCompany: true, canCompanyToggle: true },
+      { id: 'analytics', name: 'Advanced Analytics', category: 'enterprise', enabledForCompany: true, canCompanyToggle: true },
+    ],
+    status: 'active',
+    settings: {
+      allowCustomBranding: true,
+      allowSubdomains: true,
+      maxApiCalls: 100000,
+      dataRetentionDays: 365,
+    },
+    createdAt: '2024-01-15T00:00:00Z',
+    maxCustomers: 100,
+    currentCustomers: 12,
+    contactEmail: 'admin@pkbsl.com',
+    contactName: 'Muhammad Ahmed',
+  },
+  {
+    id: 'pc-2',
+    name: 'ABC Logistics',
+    subdomain: 'abc-logistics',
+    branding: {
+      primaryColor: '217 91% 60%',
+      secondaryColor: '142 71% 45%',
+    },
+    subscription: {
+      planId: 'growth',
+      status: 'active',
+    },
+    features: [
+      { id: 'dashboard', name: 'Dashboard', category: 'core', enabledForCompany: true, canCompanyToggle: false },
+      { id: 'shipments', name: 'Shipment Tracking', category: 'core', enabledForCompany: true, canCompanyToggle: false },
+      { id: 'hse', name: 'HSE Management', category: 'premium', enabledForCompany: true, canCompanyToggle: true },
+    ],
+    status: 'active',
+    settings: {
+      allowCustomBranding: true,
+      allowSubdomains: true,
+      maxApiCalls: 50000,
+      dataRetentionDays: 180,
+    },
+    createdAt: '2024-03-20T00:00:00Z',
+    maxCustomers: 50,
+    currentCustomers: 8,
+    contactEmail: 'admin@abclogistics.com',
+    contactName: 'Sarah Johnson',
+  },
+  {
+    id: 'pc-3',
+    name: 'Express Freight Co',
+    subdomain: 'express-freight',
+    branding: {
+      primaryColor: '0 84% 60%',
+      secondaryColor: '24 95% 53%',
+    },
+    subscription: {
+      planId: 'starter',
+      status: 'trial',
+    },
+    features: [
+      { id: 'dashboard', name: 'Dashboard', category: 'core', enabledForCompany: true, canCompanyToggle: false },
+      { id: 'shipments', name: 'Shipment Tracking', category: 'core', enabledForCompany: true, canCompanyToggle: false },
+    ],
+    status: 'trial',
+    settings: {
+      allowCustomBranding: false,
+      allowSubdomains: true,
+      maxApiCalls: 10000,
+      dataRetentionDays: 90,
+    },
+    createdAt: '2024-10-01T00:00:00Z',
+    maxCustomers: 20,
+    currentCustomers: 3,
+    contactEmail: 'info@expressfreight.com',
+    contactName: 'David Chen',
+  },
+  {
+    id: 'pc-4',
+    name: 'Global Shipping Ltd',
+    subdomain: 'global-shipping',
+    branding: {
+      primaryColor: '262 83% 58%',
+      secondaryColor: '291 64% 42%',
+    },
+    subscription: {
+      planId: 'growth',
+      status: 'past_due',
+    },
+    features: [
+      { id: 'dashboard', name: 'Dashboard', category: 'core', enabledForCompany: true, canCompanyToggle: false },
+      { id: 'shipments', name: 'Shipment Tracking', category: 'core', enabledForCompany: true, canCompanyToggle: false },
+      { id: 'hse', name: 'HSE Management', category: 'premium', enabledForCompany: true, canCompanyToggle: true },
+    ],
+    status: 'suspended',
+    settings: {
+      allowCustomBranding: true,
+      allowSubdomains: true,
+      maxApiCalls: 50000,
+      dataRetentionDays: 180,
+    },
+    createdAt: '2024-02-10T00:00:00Z',
+    maxCustomers: 50,
+    currentCustomers: 15,
+    contactEmail: 'billing@globalshipping.com',
+    contactName: 'Emma Thompson',
+  },
+];
